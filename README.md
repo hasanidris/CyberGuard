@@ -245,6 +245,18 @@ These checks are suggestions for verification; this repository does not claim a 
 
 The project was developed for academic assessment and refined using external tester feedback. Test screenshots and sample incidents should be clearly marked as simulated.
 
-## License
+## Copyright and License
 
-No software license is included in the supplied project files. Unless the repository owner adds a license, **permission to use, modify, or redistribute the code should not be assumed**. Contact the project author for permission.
+**Copyright © 2026 Hasan IDRIS. All Rights Reserved.**
+
+CyberGuard is an academic software project developed by Hasan IDRIS for **CPS 4420 — Software Engineering** at **Central State University**.
+
+The original source code, project documentation, original application branding, and other original materials authored for CyberGuard are protected by copyright, to the extent owned by the author.
+
+**No open-source software license is granted for this repository.** Unless prior written permission is obtained from the copyright holder, no permission is granted to reproduce, modify, redistribute, sublicense, or commercially exploit the original CyberGuard materials, except as permitted by applicable law or GitHub's Terms of Service.
+
+This repository is publicly accessible for **academic review, demonstration, and portfolio presentation**. Its public availability does **not** place the original project materials in the public domain or authorize unrestricted reuse. GitHub users may still view and fork the repository through functionality permitted by GitHub's Terms of Service.
+
+**Third-party components:** Python, Qt for Python (PySide6), SQLite, the OpenAI SDK/API, and other dependencies or services retain their own respective copyright status, licenses, and terms. This notice applies only to original CyberGuard materials and does not claim ownership of third-party technologies.
+
+For permission or licensing inquiries, please contact the project author through the GitHub repository.
