@@ -88,19 +88,36 @@ Generated directories such as `.venv/`, `build/`, `dist/`, and `__pycache__/` ar
 
 ### Prerequisites
 
-- Python **3.13**, the version used in the project's development environment, or a compatible Python version supported by your installed PySide6 release.
+- **Recommended and tested Windows interpreter: standard 64-bit Python 3.13 (CPython, not free-threaded).** Other Python versions may work if supported by the selected PySide6 release, but the project was tested using standard Python 3.13.
 - Windows for the packaged `.exe`, or a Linux desktop environment for running the Python source.
 - The project files listed above, including `ai_service.py` and the logo file.
+
+### Important: select Python 3.13 before installing PySide6 (Windows / Visual Studio 2022)
+
+If using **Visual Studio 2022** to run the Python source:
+
+1. Open **View → Other Windows → Python Environments** (menu names may vary slightly).
+2. Select the installed **Python 3.13 (64-bit, standard)** interpreter. If it is not listed, use **Add Environment** to add the existing Python 3.13 installation, or install Python 3.13 first.
+3. Ensure the CyberGuard project uses that interpreter, **then create a fresh `.venv` from Python 3.13** and install the dependencies inside it. Simply changing the Visual Studio selection does **not** convert an existing virtual environment made with another Python version.
+4. If `pip install -r requirements.txt` reports `No matching distribution found for PySide6`, check the interpreter version, architecture, and whether it is a free-threaded build before assuming that the package is missing.
+
+**Why:** The developer reproduced and resolved this dependency-installation error by choosing the compatible Python 3.13 environment in Visual Studio. PySide6 is **not exclusive to Python 3.13**; compatible Python versions and platforms can also install it.
 
 ### Windows — run from source
 
 Open **PowerShell** in the repository folder:
 
 ```powershell
-py -m venv .venv
+# Use the standard 64-bit Python 3.13 installation explicitly.
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
+
+If `.venv` was previously created with an incompatible interpreter, rename it to `.venv_old` (or remove it **only if you do not need that environment**) and then run the commands above to create a fresh one. The `.venv` directory contains installed packages, **not** CyberGuard's incident database or evidence files.
+
+To see the installed Python interpreters on Windows, run `py -0p`. To verify the version selected in the virtual environment, run `.\.venv\Scripts\python.exe -VV`.
 
 Alternatively, use the prebuilt `CyberGuard.exe` if the project distribution includes a Windows executable. Running the packaged executable does **not** require a separate Python installation.
 
